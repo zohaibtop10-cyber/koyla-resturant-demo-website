@@ -9,9 +9,9 @@
     "dev:rider": "vite --config vite.rider.config.js",
     "dev:sync": "node sync-server.js",
     "start:all": "node start-all.js",
-    "build": "vite build",
-    "build:rms": "vite build --config vite.rms.config.js",
-    "build:rider": "vite build --config vite.rider.config.js",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "build:rms": "node node_modules/vite/bin/vite.js build --config vite.rms.config.js",
+    "build:rider": "node node_modules/vite/bin/vite.js build --config vite.rider.config.js",
     "preview": "vite preview"
   },
   "dependencies": {
