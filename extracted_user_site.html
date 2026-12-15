@@ -1,0 +1,2275 @@
+<USER_REQUEST>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flavoro Restaurant — Delicious Food Made with Love</title>
+
+  <!-- Google Fonts: Kaushan Script, Dancing Script, Playfair Display, Oswald, Anton, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@600;700&family=Kaushan+Script&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#090705',
+              900: '#110D0A',
+              850: '#17120E',
+              800: '#201812',
+            },
+            tangerine: {
+              400: '#FFA438',
+              500: '#FF8A00',
+              600: '#F97316',
+              700: '#EA580C',
+            },
+            golden: {
+              400: '#FACC15',
+              500: '#FFB800',
+            },
+            chalk: {
+              900: '#091813',
+              800: '#0E241C',
+              accent: '#B9E2A5',
+              cream: '#F5E7C4',
+            },
+          },
+          fontFamily: {
+            brand: ['"Kaushan Script"', 'cursive'],
+            script: ['"Dancing Script"', 'cursive'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            chalk: ['"Oswald"', 'Impact', 'sans-serif'],
+            anton: ['"Anton"', 'Impact', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'orange-glow': '0 0 28px rgba(255, 138, 0, 0.42)',
+            'orange-sm': '0 0 14px rgba(255, 138, 0, 0.34)',
+            'gold-glow': '0 0 24px rgba(255, 184, 0, 0.35)',
+            'card-deep': '0 24px 60px rgba(0, 0, 0, 0.78)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Visual Effects, Animations & Textures -->
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #090705;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Warm Obsidian Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090705;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3a230b;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff8a00;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Warm Restaurant Interior Bokeh Background */
+    .bokeh-backdrop {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 148, 30, 0.22) 0%, transparent 26%),
+        radial-gradient(circle at 28% 8%, rgba(255, 184, 0, 0.14) 0%, transparent 22%),
+        radial-gradient(circle at 74% 25%, rgba(255, 120, 0, 0.18) 0%, transparent 32%),
+        radial-gradient(circle at 88% 72%, rgba(255, 138, 0, 0.14) 0%, transparent 28%),
+        linear-gradient(180deg, #0b0806 0%, #110d0a 50%, #090705 100%);
+    }
+
+    /* Emerald-Charcoal Chalkboard Texture for BURGER City */
+    .chalkboard-bg {
+      background-color: #091813;
+      background-image:
+        radial-gradient(ellipse at 25% 18%, rgba(28, 78, 58, 0.38) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 78%, rgba(20, 62, 46, 0.34) 0%, transparent 52%),
+        radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+    }
+
+    /* Button Shine Micro-Interaction */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shine::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-shine:hover::after {
+      left: 150%;
+    }
+
+    /* Animated Orange Underline for Nav Links */
+    .nav-item {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: #ff8a00;
+      border-radius: 999px;
+      transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav-item:hover::after,
+    .nav-item.active::after {
+      width: 100%;
+    }
+
+    /* Floating Fresh Basil Leaves Keyframes */
+    @keyframes leafDriftA {
+      0%, 100% {
+        transform: translate(0px, 0px) rotate(-14deg);
+      }
+      50% {
+        transform: translate(8px, -14px) rotate(-4deg);
+      }
+    }
+    @keyframes leafDriftB {
+      0%, 100% {
+        transform: translate(0px, 0px) rotate(18deg);
+      }
+      50% {
+        transform: translate(-10px, 12px) rotate(8deg);
+      }
+    }
+    .leaf-float-a {
+      animation: leafDriftA 5.8s ease-in-out infinite;
+    }
+    .leaf-float-b {
+      animation: leafDriftB 6.6s ease-in-out infinite;
+    }
+
+    /* Rising Steam Wisps on Hero Platter */
+    @keyframes steamRise {
+      0% {
+        transform: translateY(14px) scaleX(0.85);
+        opacity: 0;
+      }
+      35% {
+        opacity: 0.44;
+      }
+      75% {
+        opacity: 0.18;
+      }
+      100% {
+        transform: translateY(-58px) scaleX(1.45);
+        opacity: 0;
+      }
+    }
+    .steam-wisp {
+      animation: steamRise 3.5s ease-out infinite;
+      filter: blur(9px);
+    }
+    .steam-delay-1 {
+      animation-delay: 1.1s;
+    }
+    .steam-delay-2 {
+      animation-delay: 2.2s;
+    }
+
+    /* Subtle Hero Dish Crossfade */
+    .hero-dish-fade {
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Dotted Leader Line for Menu Cards */
+    .dotted-leader {
+      flex-grow: 1;
+      border-bottom: 1.5px dotted rgba(255, 255, 255, 0.35);
+      margin: 0 7px 4px 7px;
+      min-width: 14px;
+    }
+
+    /* Brushed Ribbon Label under Category Circles */
+    .category-brush-pill {
+      background: linear-gradient(90deg, rgba(40, 26, 12, 0.85), rgba(56, 36, 16, 0.95), rgba(34, 22, 10, 0.85));
+      clip-path: polygon(5% 6%, 97% 0%, 100% 88%, 2% 100%);
+    }
+
+    /* Tilted Brush Tag for "Special Offer" */
+    .special-offer-ribbon {
+      background: linear-gradient(95deg, #ff9900 0%, #ffb800 65%, #facc15 100%);
+      clip-path: polygon(3% 10%, 98% 0%, 95% 92%, 0% 100%);
+    }
+
+    /* Cart Badge Bounce */
+    @keyframes popScale {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.36); }
+      100% { transform: scale(1); }
+    }
+    .pop-scale {
+      animation: popScale 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Spotlight Ring for Active Menu Card */
+    .showcase-spotlight {
+      box-shadow: 0 0 0 1.5px rgba(255, 184, 0, 0.65), 0 28px 70px rgba(0, 0, 0, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-obsidian-950 text-white antialiased selection:bg-tangerine-500 selection:text-obsidian-950">
+
+  <!-- Top Subtle Progress Indicator -->
+  <div class="fixed top-0 left-0 right-0 h-[2.5px] z-[70] pointer-events-none">
+    <div id="scroll-bar" class="h-full w-0 bg-gradient-to-r from-tangerine-600 via-tangerine-500 to-golden-400 shadow-orange-sm transition-[width] duration-75"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP NAVBAR (Sticky Glassmorphic on Scroll)                          -->
+  <!-- ===================================================================== -->
+  <header
+    id="navbar"
+    class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian-950/70 backdrop-blur-md border-b border-white/5"
+  >
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[76px]">
+        <!-- Left: Flavoro Logo (Stylized Orange Fork & Spoon + Script Brand) -->
+        <a href="#home" class="group flex items-center gap-2.5 focus:outline-none">
+          <!-- Custom Orange Utensils & Chef Swirl Emblem -->
+          <div class="w-10 h-10 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 48 48" class="w-10 h-10 drop-shadow-[0_0_10px_rgba(255,138,0,0.45)] group-hover:scale-105 transition-transform" fill="none">
+              <!-- Chef Hat / Steam Accent -->
+              <path d="M13 15C13 10.5 16.8 8 20.5 9.2C22 7.2 26 7.2 27.5 9.2C31.2 8 35 10.5 35 15C35 17.5 33.2 19.2 31 19.6H17C14.8 19.2 13 17.5 13 15Z" stroke="#FF8A00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Fork -->
+              <path d="M18 22V39M15 22V27.5C15 29.5 16.4 30.8 18 30.8C19.6 30.8 21 29.5 21 27.5V22" stroke="#FF8A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Spoon -->
+              <path d="M30 31V39M30 22C27.8 22 26.5 24.1 26.5 26.7C26.5 29.3 27.8 31 30 31C32.2 31 33.5 29.3 33.5 26.7C33.5 24.1 32.2 22 30 22Z" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-brand text-[26px] sm:text-[28px] text-white tracking-wide group-hover:text-tangerine-400 transition-colors">
+              Flavoro
+            </span>
+            <span class="text-[9px] font-bold tracking-[0.26em] uppercase text-[#CFC8C0] mt-0.5 pl-0.5">
+              • RESTAURANT •
+            </span>
+          </div>
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav id="desktop-nav" class="hidden lg:flex items-center gap-7 xl:gap-8 text-[14px] font-medium text-[#CFC8C0]">
+          <a href="#home" data-nav="home" class="nav-item active text-tangerine-500 hover:text-tangerine-400 transition">Home</a>
+          <a href="#special-menu" data-nav="menu" class="nav-item hover:text-white transition">Menu</a>
+          <button onclick="openInfoModal('gallery')" data-nav="gallery" class="nav-item hover:text-white transition cursor-pointer">Gallery</button>
+          <a href="#special-offer" data-nav="about" class="nav-item hover:text-white transition">About</a>
+          <a href="#contact" data-nav="contact" class="nav-item hover:text-white transition">Contact Us</a>
+          <button onclick="openInfoModal('blog')" data-nav="blog" class="nav-item hover:text-white transition cursor-pointer">Blog</button>
+          <button onclick="openInfoModal('chef')" data-nav="chef" class="nav-item hover:text-white transition cursor-pointer">Chef</button>
+        </nav>
+
+        <!-- Right: Book a Table Solid Orange Pill + Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <button
+            onclick="openBookingModal()"
+            class="btn-shine hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-tangerine-500 to-tangerine-600 hover:from-tangerine-400 hover:to-tangerine-500 text-white text-[13px] font-bold tracking-wide shadow-orange-glow transition-all duration-300 hover:scale-[1.03] active:scale-95"
+          >
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span>Book a Table</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            onclick="toggleMobileMenu()"
+            aria-label="Open Navigation"
+            class="lg:hidden w-10 h-10 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white hover:border-tangerine-500 transition"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-obsidian-900/98 backdrop-blur-xl border-b border-tangerine-500/20 px-6 py-5 space-y-3">
+      <div class="flex flex-col space-y-2.5 text-sm font-medium text-[#CFC8C0]">
+        <a href="#home" onclick="closeMobileMenu()" class="py-1.5 text-tangerine-500 font-semibold">Home</a>
+        <a href="#special-menu" onclick="closeMobileMenu()" class="py-1.5 hover:text-white">Menu</a>
+        <button onclick="closeMobileMenu(); openInfoModal('gallery');" class="text-left py-1.5 hover:text-white">Gallery</button>
+        <a href="#special-offer" onclick="closeMobileMenu()" class="py-1.5 hover:text-white">About</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="py-1.5 hover:text-white">Contact Us</a>
+        <button onclick="closeMobileMenu(); openInfoModal('blog');" class="text-left py-1.5 hover:text-white">Blog</button>
+        <button onclick="closeMobileMenu(); openInfoModal('chef');" class="text-left py-1.5 hover:text-white">Chef</button>
+      </div>
+      <button
+        onclick="closeMobileMenu(); openBookingModal();"
+        class="w-full py-3 rounded-full bg-gradient-to-r from-tangerine-500 to-tangerine-600 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-orange-glow"
+      >
+        <i data-lucide="calendar-check" class="w-4 h-4"></i>
+        <span>Book a Table</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION                                                        -->
+  <!-- ===================================================================== -->
+  <section id="home" class="relative pt-28 pb-12 lg:pt-32 lg:pb-14 overflow-hidden bokeh-backdrop">
+    <!-- Subtle Warm Blurred Restaurant Interior Photo Overlay -->
+    <div
+      class="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-lighten pointer-events-none"
+      style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=70'); filter: blur(5px) brightness(0.55);"
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950/70 via-obsidian-950/45 to-obsidian-950 pointer-events-none"></div>
+
+    <!-- Ambient Spice / Golden Bokeh Particle Canvas -->
+    <canvas id="spice-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Floating Animated Fresh Basil Leaves (Decorative Parallax Accents) -->
+    <svg class="leaf-float-a hidden md:block absolute top-28 left-[47%] w-10 h-10 text-emerald-500/90 drop-shadow-[0_6px_14px_rgba(0,0,0,0.8)] pointer-events-none z-20" viewBox="0 0 64 64" fill="none">
+      <path d="M12 46C14 22 34 10 54 12C52 34 38 50 12 46Z" fill="url(#basilGrad1)"/>
+      <path d="M12 46C24 34 36 24 52 14" stroke="#86EFAC" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <defs>
+        <linearGradient id="basilGrad1" x1="12" y1="46" x2="54" y2="12" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#15803D"/>
+          <stop offset="1" stop-color="#4ADE80"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="leaf-float-b hidden sm:block absolute top-24 right-4 lg:right-8 w-14 h-14 text-emerald-500/85 drop-shadow-[0_8px_18px_rgba(0,0,0,0.85)] pointer-events-none z-20" viewBox="0 0 64 64" fill="none">
+      <path d="M10 48C14 20 34 8 56 12C50 38 36 52 10 48Z" fill="url(#basilGrad2)"/>
+      <path d="M12 46C26 33 38 22 52 14" stroke="#BBF7D0" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+      <defs>
+        <linearGradient id="basilGrad2" x1="10" y1="48" x2="56" y2="12" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#166534"/>
+          <stop offset="1" stop-color="#22C55E"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="leaf-float-b hidden sm:block absolute bottom-10 -left-2 w-14 h-14 opacity-90 drop-shadow-xl pointer-events-none z-20" viewBox="0 0 64 64" fill="none">
+      <path d="M8 54C12 24 30 10 52 10C48 36 34 52 8 54Z" fill="url(#basilGrad3)"/>
+      <defs>
+        <linearGradient id="basilGrad3" x1="8" y1="54" x2="52" y2="10" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#14532D"/>
+          <stop offset="1" stop-color="#4ADE80"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <svg class="leaf-float-a hidden md:block absolute bottom-4 right-[10%] w-12 h-12 opacity-90 drop-shadow-xl pointer-events-none z-20" viewBox="0 0 64 64" fill="none">
+      <path d="M10 46C18 22 36 12 56 16C48 38 34 50 10 46Z" fill="url(#basilGrad4)"/>
+      <defs>
+        <linearGradient id="basilGrad4" x1="10" y1="46" x2="56" y2="16" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#15803D"/>
+          <stop offset="1" stop-color="#4ADE80"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Main Hero Grid -->
+    <div class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <!-- Eyebrow: Good Food, Good Mood ♡ -->
+          <div class="inline-flex flex-col items-center lg:items-start mb-3">
+            <p class="font-brand text-xl sm:text-2xl text-tangerine-500 flex items-center gap-2 tracking-wide">
+              <span>Good Food, Good Mood</span>
+              <span class="text-tangerine-400 text-xl">♡</span>
+            </p>
+            <span class="w-40 h-[1.5px] bg-gradient-to-r from-tangerine-500 via-golden-500 to-transparent mt-1 rounded-full"></span>
+          </div>
+
+          <!-- Display Headline -->
+          <h1 class="leading-[1.06]">
+            <span class="block font-serif text-5xl sm:text-6xl xl:text-[66px] font-bold text-white tracking-tight drop-shadow-[0_6px_22px_rgba(0,0,0,0.7)]">
+              Delicious Food
+            </span>
+            <span class="mt-1 inline-flex items-center justify-center lg:justify-start gap-3 font-brand text-[46px] sm:text-[58px] xl:text-[66px] text-tangerine-500 drop-shadow-[0_4px_26px_rgba(255,138,0,0.45)]">
+              <span>Made with Love</span>
+              <!-- Crisp White Outline Heart -->
+              <svg class="w-9 h-9 sm:w-11 sm:h-11 text-white inline-block -mt-2 shrink-0" viewBox="0 0 36 36" fill="none">
+                <path
+                  d="M18 30.5C18 30.5 6 22.8 4.4 14.7C3.2 8.9 7.8 4.8 12.8 5.6C15.5 6 17.3 7.9 18 9.9C18.7 7.9 20.5 6 23.2 5.6C28.2 4.8 32.8 8.9 31.6 14.7C30 22.8 18 30.5 18 30.5Z"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </h1>
+
+          <!-- Subtitle with Left Thin Vertical Orange Bar -->
+          <div class="mt-5 flex items-stretch justify-center lg:justify-start gap-3.5 max-w-md mx-auto lg:mx-0">
+            <span class="w-[3px] rounded-full bg-gradient-to-b from-tangerine-500 to-golden-500 shrink-0"></span>
+            <p class="text-sm sm:text-[15.5px] text-[#E6E1DB] leading-relaxed text-left">
+              Experience the perfect blend of taste, quality, and happiness in every bite.
+            </p>
+          </div>
+
+          <!-- Two Pill CTA Buttons -->
+          <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a
+              href="#special-menu"
+              class="btn-shine inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-tangerine-500 to-tangerine-600 hover:from-tangerine-400 hover:to-tangerine-500 text-white text-sm font-bold tracking-wide shadow-orange-glow transition-all duration-300 hover:scale-[1.03] active:scale-95"
+            >
+              <i data-lucide="utensils" class="w-4 h-4"></i>
+              <span>Explore Menu</span>
+            </a>
+
+            <button
+              onclick="openBookingModal()"
+              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.14] border border-white/65 hover:border-tangerine-400 text-white text-sm font-semibold tracking-wide backdrop-blur-md transition-all duration-300 hover:scale-[1.03] active:scale-95"
+            >
+              <i data-lucide="calendar" class="w-4 h-4 text-tangerine-400"></i>
+              <span>Book a Table</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Plated Dish Column (3D Mouse Tilt + Steam Wisps + Carousel Crossfade) -->
+        <div class="lg:col-span-6 relative flex flex-col items-center justify-center">
+          <div
+            id="hero-plate-wrapper"
+            class="relative w-full max-w-[560px] flex items-center justify-center transition-transform duration-200 ease-out"
+          >
+            <!-- Ambient Warm Glow Behind Matte Black Plate -->
+            <div class="absolute w-[82%] h-[82%] rounded-full bg-tangerine-500/20 blur-[70px] pointer-events-none"></div>
+
+            <!-- Rising Steam Wisps -->
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 flex gap-8 pointer-events-none z-20">
+              <div class="w-7 h-24 rounded-full bg-white/30 steam-wisp"></div>
+              <div class="w-9 h-28 rounded-full bg-white/25 steam-wisp steam-delay-1"></div>
+              <div class="w-6 h-20 rounded-full bg-white/30 steam-wisp steam-delay-2"></div>
+            </div>
+
+            <!-- Matte Black Ceramic Plate Container -->
+            <div class="relative z-10 w-[300px] h-[300px] sm:w-[410px] sm:h-[410px] lg:w-[450px] lg:h-[450px] rounded-full p-3 sm:p-4 bg-gradient-to-br from-[#2a2522] via-[#131110] to-[#080706] shadow-[0_30px_75px_rgba(0,0,0,0.92)] border border-white/10">
+              <!-- Subtle Inner Plate Rim -->
+              <div class="relative w-full h-full rounded-full overflow-hidden border-[6px] border-[#171514] shadow-inner bg-obsidian-950">
+                <img
+                  id="hero-dish-img"
+                  src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1000&q=85"
+                  onerror="this.src='https://placehold.co/700x700/17120e/ff8a00?text=Grilled+Herb+Chicken+Pasta'"
+                  alt="Grilled Herb Chicken over Spaghetti Pasta"
+                  class="hero-dish-fade w-full h-full object-cover scale-105 hover:scale-110"
+                />
+                <!-- Subtle Warm Vignette on Plate Edge -->
+                <div class="absolute inset-0 rounded-full shadow-[inset_0_0_45px_rgba(0,0,0,0.55)] pointer-events-none"></div>
+              </div>
+
+              <!-- Floating Subtle Dish Caption Tag (appears on hover) -->
+              <div
+                id="hero-dish-tag"
+                class="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-obsidian-950/85 border border-tangerine-500/45 backdrop-blur-md text-[11px] font-semibold tracking-wider text-golden-400 whitespace-nowrap shadow-lg"
+              >
+                Grilled Herb Chicken & Pasta
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Center: 3 Interactive Hero Carousel Pagination Dots -->
+      <div class="mt-8 lg:mt-4 flex items-center justify-center gap-2.5" aria-label="Hero dish carousel controls">
+        <button onclick="setHeroSlide(0)" id="hero-dot-0" aria-label="Dish 1" class="w-3 h-3 rounded-full bg-tangerine-500 shadow-orange-sm transition-all duration-300 cursor-pointer"></button>
+        <button onclick="setHeroSlide(1)" id="hero-dot-1" aria-label="Dish 2" class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 cursor-pointer"></button>
+        <button onclick="setHeroSlide(2)" id="hero-dot-2" aria-label="Dish 3" class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 cursor-pointer"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. CIRCULAR CATEGORY CAROUSEL BAR                                      -->
+  <!-- ===================================================================== -->
+  <section id="categories" class="relative py-7 bg-obsidian-950 border-t border-white/[0.04]">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="relative flex items-center justify-between gap-3 sm:gap-5">
+        <!-- Left Circular Orange Outline Arrow -->
+        <button
+          onclick="scrollCategories(-260)"
+          aria-label="Previous Categories"
+          class="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-tangerine-500/75 text-tangerine-500 hover:bg-tangerine-500 hover:text-obsidian-950 flex items-center justify-center transition-all duration-300 hover:shadow-orange-sm active:scale-90"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+
+        <!-- 7 Circular Category Thumbnails -->
+        <div
+          id="category-carousel"
+          class="flex items-center justify-start xl:justify-between gap-5 sm:gap-6 lg:gap-7 overflow-x-auto no-scrollbar py-2 px-1 w-full scroll-smooth"
+        >
+          <!-- Dynamically rendered by JS -->
+        </div>
+
+        <!-- Right Circular Orange Outline Arrow -->
+        <button
+          onclick="scrollCategories(260)"
+          aria-label="Next Categories"
+          class="shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-tangerine-500/75 text-tangerine-500 hover:bg-tangerine-500 hover:text-obsidian-950 flex items-center justify-center transition-all duration-300 hover:shadow-orange-sm active:scale-90"
+        >
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SPECIAL OFFER PROMO BANNER                                          -->
+  <!-- ===================================================================== -->
+  <section id="special-offer" class="py-6 sm:py-8 bg-obsidian-950">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="relative rounded-[22px] border border-[#FF8A00]/65 bg-gradient-to-r from-[#0e0a07] via-[#170f09] to-[#0d0906] overflow-hidden shadow-[0_18px_55px_rgba(0,0,0,0.75),0_0_25px_rgba(255,138,0,0.14)]">
+        <!-- Ambient Culinary Backlight -->
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[220px] rounded-full bg-tangerine-500/15 blur-[80px] pointer-events-none"></div>
+
+        <!-- Subtle Floating Leaves Inside Banner -->
+        <svg class="hidden md:block absolute top-5 left-[37%] w-7 h-7 opacity-85 leaf-float-a pointer-events-none" viewBox="0 0 64 64" fill="none">
+          <path d="M12 46C14 22 34 10 54 12C52 34 38 50 12 46Z" fill="#22C55E"/>
+        </svg>
+        <svg class="hidden md:block absolute bottom-5 right-[8%] w-7 h-7 opacity-85 leaf-float-b pointer-events-none" viewBox="0 0 64 64" fill="none">
+          <path d="M12 46C14 22 34 10 54 12C52 34 38 50 12 46Z" fill="#16A34A"/>
+        </svg>
+
+        <!-- Banner Content Grid -->
+        <div id="promo-slide-container" class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 px-6 py-8 sm:px-10 lg:px-12 transition-opacity duration-300">
+          <!-- Left Content -->
+          <div class="lg:col-span-4 text-center lg:text-left">
+            <!-- Tilted Yellow/Orange Brush Ribbon Tag -->
+            <div class="inline-block special-offer-ribbon px-5 py-1 -rotate-3 mb-3 shadow-gold-glow">
+              <span id="promo-badge" class="font-brand text-xl sm:text-2xl text-obsidian-950 font-bold tracking-wide">
+                Special Offer
+              </span>
+            </div>
+
+            <!-- Serif Headline -->
+            <h2 id="promo-headline" class="font-serif text-3xl sm:text-4xl font-bold leading-[1.12] text-white">
+              Get <span class="text-golden-500 font-extrabold">50% off</span>
+              <span class="block text-2xl sm:text-[29px] mt-1 font-bold text-white">on Your Favourite Food!</span>
+            </h2>
+
+            <!-- Caption -->
+            <p id="promo-caption" class="mt-2.5 text-xs sm:text-sm text-[#CFC8C0]">
+              Good food brings people together, Don't miss out!
+            </p>
+
+            <!-- Solid Orange Pill CTA -->
+            <div class="mt-5">
+              <button
+                onclick="orderWithPromo()"
+                class="btn-shine inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-tangerine-500 to-tangerine-600 hover:from-tangerine-400 hover:to-tangerine-500 text-obsidian-950 font-extrabold text-xs sm:text-sm tracking-wide shadow-orange-glow transition-all hover:scale-105 active:scale-95"
+              >
+                <span>Order Now</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Visual: Grilled Steak/Chicken Platter + Fries + Iced Cola -->
+          <div class="lg:col-span-5 flex items-center justify-center relative py-2">
+            <div class="relative group flex items-center justify-center">
+              <!-- Iced Cola Glass Accent Positioned Behind Platter -->
+              <div class="hidden sm:block absolute -top-5 left-[44%] -translate-x-1/2 w-24 h-28 rounded-2xl overflow-hidden border border-white/15 shadow-2xl z-0 rotate-3 group-hover:rotate-6 transition-transform duration-500">
+                <img
+                  src="https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=400&q=80"
+                  onerror="this.src='https://placehold.co/180x220/17120e/ff8a00?text=Iced+Cola'"
+                  alt="Chilled Iced Cola Glass"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <!-- Main Dark-Plated Sizzling Grill & Golden Fries -->
+              <div class="relative z-10 w-[260px] sm:w-[340px] h-[195px] sm:h-[225px] rounded-[28px] overflow-hidden border-2 border-tangerine-500/30 shadow-[0_22px_50px_rgba(0,0,0,0.85)] bg-obsidian-900">
+                <img
+                  id="promo-img"
+                  src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85"
+                  onerror="this.src='https://placehold.co/600x400/17120e/ffb800?text=Grilled+Platter+%26+Fries'"
+                  alt="Grilled Steak Platter with Golden Fries"
+                  class="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/60 via-transparent to-transparent"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual: Golden-Yellow Painted Brush Splash + Doodle Accents -->
+          <div class="lg:col-span-3 flex items-center justify-center relative pr-0 lg:pr-6">
+            <div class="relative w-48 h-40 sm:w-52 sm:h-44 flex items-center justify-center -rotate-3 hover:rotate-0 transition-transform duration-300">
+              <!-- Organic Painted Brush Splash SVG (#FFB800) -->
+              <svg class="absolute inset-0 w-full h-full drop-shadow-[0_12px_24px_rgba(255,184,0,0.28)]" viewBox="0 0 240 190" fill="none">
+                <path
+                  d="M18 32C45 14 140 8 208 20C224 23 230 34 218 45C232 54 228 74 212 82C228 94 226 118 206 128C220 140 212 162 184 168C128 180 58 178 24 166C8 160 6 144 20 135C4 124 8 102 22 93C6 82 10 56 26 48C10 43 8 38 18 32Z"
+                  fill="#FFB800"
+                />
+                <!-- Hand-Drawn Doodle Crown / Sparkles / Hearts -->
+                <path d="M70 12L74 2L82 10L90 3L88 15" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M168 18C168 12 175 10 177 15C180 10 187 13 185 19C183 24 176 28 176 28C176 28 168 23 168 18Z" stroke="#FFB800" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M214 34L224 28L218 39" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>
+                <path d="M126 176C128 183 134 185 138 179" stroke="#FFB800" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+
+              <!-- Bold Black Script Stacked Text -->
+              <div id="promo-splash-text" class="relative z-10 font-brand text-[30px] sm:text-[33px] leading-[1.06] text-obsidian-950 text-center select-none">
+                <span class="block">Fresh</span>
+                <span class="block">Tasty <span class="text-xl font-bold">&amp;</span></span>
+                <span class="block">Healthy <span class="text-2xl">♡</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Circular Right Carousel Arrow Button (>) -->
+        <button
+          onclick="togglePromoSlide()"
+          aria-label="Next Special Offer"
+          class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-obsidian-950/80 border border-white/40 hover:border-tangerine-500 hover:bg-tangerine-500 text-white hover:text-obsidian-950 flex items-center justify-center backdrop-blur-sm transition-all duration-300 shadow-lg cursor-pointer"
+        >
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. "OUR SPECIAL MENU — Taste the Best" 3-CARD INTERACTIVE SHOWCASE     -->
+  <!-- ===================================================================== -->
+  <section id="special-menu" class="relative py-14 sm:py-20 overflow-hidden">
+    <!-- Warm Dark Restaurant Bokeh Backdrop -->
+    <div
+      class="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none"
+      style="background-image: url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1600&q=70'); filter: blur(4px) brightness(0.45);"
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950 via-obsidian-950/75 to-obsidian-950 pointer-events-none"></div>
+
+    <!-- Ambient Warm Glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[420px] rounded-full bg-tangerine-500/10 blur-[120px] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Centered Header -->
+      <div class="text-center max-w-xl mx-auto mb-12 reveal">
+        <div class="inline-flex items-center gap-3.5 text-tangerine-500 font-brand text-2xl sm:text-[26px]">
+          <span class="w-12 sm:w-16 h-[1.5px] bg-gradient-to-r from-transparent to-tangerine-500"></span>
+          <span>Our Special Menu</span>
+          <span class="w-12 sm:w-16 h-[1.5px] bg-gradient-to-l from-transparent to-tangerine-500"></span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mt-1.5 tracking-tight">
+          Taste the Best
+        </h2>
+        <p class="text-xs sm:text-sm text-[#CFC8C0] mt-2">
+          Fresh ingredients. Authentic flavors. Unforgettable taste.
+        </p>
+      </div>
+
+      <!-- 3-Card Layout with Far-Side Navigation Arrows -->
+      <div class="relative flex items-center justify-center gap-3 xl:gap-5 reveal">
+        <!-- Far Left Circular Arrow -->
+        <button
+          onclick="rotateShowcase(-1)"
+          aria-label="Highlight Previous Menu Card"
+          class="hidden lg:flex shrink-0 w-10 h-10 rounded-full border border-tangerine-500/75 bg-obsidian-950/75 text-tangerine-500 hover:bg-tangerine-500 hover:text-obsidian-950 items-center justify-center transition-all duration-300 hover:shadow-orange-sm active:scale-90 z-20"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </button>
+
+        <!-- 3-Column Card Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center w-full">
+
+          <!-- =============================================================== -->
+          <!-- LEFT CARD: EMBER (Mini Modern Dining Showcase)                  -->
+          <!-- =============================================================== -->
+          <div
+            id="showcase-card-0"
+            class="lg:col-span-3 xl:col-span-3.5 relative rounded-2xl overflow-hidden border border-white/15 bg-[#0e0b09] shadow-card-deep transition-all duration-500 hover:-translate-y-1.5"
+          >
+            <!-- Fine Dining Warm Ambient Photo Background -->
+            <div
+              class="absolute inset-0 bg-cover bg-center opacity-35"
+              style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=75');"
+            ></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#0b0907]/90 via-[#120d09]/80 to-[#0a0806]/95"></div>
+
+            <div class="relative z-10 p-4 sm:p-5 flex flex-col justify-between min-h-[540px]">
+              <!-- Mini Top Nav -->
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                <span class="font-serif text-xs font-bold tracking-[0.2em] text-white">EMBER</span>
+                <div class="hidden xl:flex items-center gap-2 text-[8px] text-stone-300">
+                  <span>Home</span>
+                  <span>Menu</span>
+                  <span>About</span>
+                  <span>Gallery</span>
+                  <span>Reservations</span>
+                </div>
+                <button
+                  onclick="openBookingModal()"
+                  class="px-2.5 py-1 rounded-full bg-[#f5efe6] hover:bg-tangerine-500 hover:text-white text-obsidian-950 text-[9px] font-bold transition"
+                >
+                  Book a Table
+                </button>
+              </div>
+
+              <!-- Middle Split: Text + Plated Dish & Wine Glass -->
+              <div class="grid grid-cols-12 gap-2 items-center my-5">
+                <div class="col-span-7 pr-1">
+                  <p class="text-[8px] tracking-[0.18em] uppercase text-tangerine-400 font-semibold">
+                    A MODERN DINING EXPERIENCE
+                  </p>
+                  <h3 class="font-serif text-[23px] leading-[1.12] font-bold text-white mt-2">
+                    Good<br />Food<br />Brings<br />People<br />Together
+                  </h3>
+                  <p class="text-[10px] text-[#CFC8C0] leading-relaxed mt-2.5">
+                    Discover a unique blend of flavors, atmosphere and unforgettable moments at Ember.
+                  </p>
+                  <button
+                    onclick="openCategoryModal('Bangladeshi')"
+                    class="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f5efe6] hover:bg-tangerine-500 hover:text-white text-obsidian-950 text-[10px] font-bold transition shadow-md"
+                  >
+                    <span>View Our Menu</span>
+                    <span>→</span>
+                  </button>
+                </div>
+
+                <!-- Right Candlelit Gourmet Dish + Wine Glass -->
+                <div class="col-span-5 flex flex-col items-end gap-2">
+                  <div class="w-full h-44 rounded-xl overflow-hidden border border-amber-500/25 shadow-xl relative group">
+                    <img
+                      src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=500&q=80"
+                      onerror="this.src='https://placehold.co/260x360/17120e/ffb800?text=Ember+Dining'"
+                      alt="Candlelit Gourmet Plate and Wine"
+                      class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Sub-Row: Thumbnail, Story, Play Button & 3 Micro-Pillars -->
+              <div class="pt-3 border-t border-white/10 space-y-3">
+                <div class="grid grid-cols-3 gap-2 items-center">
+                  <div class="rounded-lg overflow-hidden h-16 border border-white/15">
+                    <img
+                      src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=300&q=75"
+                      onerror="this.src='https://placehold.co/150x120/17120e/ff8a00?text=Interior'"
+                      alt="Ember Interior"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="px-1">
+                    <p class="font-serif text-[11px] font-bold text-white leading-tight">
+                      More<br />Than a Meal<br />A Story
+                    </p>
+                  </div>
+                  <!-- Clickable Circular Play Button -->
+                  <button
+                    onclick="openStoryModal()"
+                    aria-label="Play Ember Culinary Story"
+                    class="group relative rounded-lg overflow-hidden h-16 border border-tangerine-500/40 flex items-center justify-center cursor-pointer"
+                  >
+                    <img
+                      src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=300&q=75"
+                      onerror="this.src='https://placehold.co/150x120/17120e/ffb800?text=Story'"
+                      alt="Watch Story"
+                      class="absolute inset-0 w-full h-full object-cover brightness-75 group-hover:scale-110 transition-transform duration-500"
+                    />
+                    <span class="relative z-10 w-8 h-8 rounded-full bg-white/90 group-hover:bg-tangerine-500 text-obsidian-950 group-hover:text-white flex items-center justify-center shadow-lg transition-all group-hover:scale-110">
+                      <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
+                    </span>
+                  </button>
+                </div>
+
+                <!-- 3 Micro-Pillars -->
+                <div class="grid grid-cols-3 gap-1.5 pt-1 text-[8.5px] text-stone-300">
+                  <div>
+                    <span class="block font-bold text-tangerine-400 text-[9px]">01</span>
+                    <span class="leading-tight block">Exceptional Cuisine</span>
+                  </div>
+                  <div>
+                    <span class="block font-bold text-tangerine-400 text-[9px]">02</span>
+                    <span class="leading-tight block">Elegant Atmosphere</span>
+                  </div>
+                  <div>
+                    <span class="block font-bold text-tangerine-400 text-[9px]">03</span>
+                    <span class="leading-tight block">Memorable Experiences</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =============================================================== -->
+          <!-- CENTER ELEVATED FEATURED CARD: BURGER City (Chalkboard Menu)    -->
+          <!-- =============================================================== -->
+          <div
+            id="showcase-card-1"
+            class="lg:col-span-6 xl:col-span-5 relative rounded-2xl chalkboard-bg border-[1.5px] border-chalk-cream/55 showcase-spotlight p-5 sm:p-6 lg:py-7 lg:-my-3 transition-all duration-500 hover:-translate-y-1.5 overflow-hidden"
+          >
+            <!-- Hand-Drawn Curved White Chalk Divider SVG Lines -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-75" viewBox="0 0 460 660" fill="none" preserveAspectRatio="none">
+              <!-- Top Curve from Burger Header to Burger Image -->
+              <path d="M168 112C210 72 288 68 334 102" stroke="#F5E7C4" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="168" cy="112" r="4" fill="#F5E7C4"/>
+              <!-- Mid Curve from Burger to Chips -->
+              <path d="M292 222C258 242 215 262 175 288" stroke="#F5E7C4" stroke-width="1.6" stroke-linecap="round"/>
+              <!-- Bottom Curve from Chips Bowl to Shawarma -->
+              <path d="M160 408C202 426 244 448 282 476" stroke="#F5E7C4" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="282" cy="476" r="3.5" fill="#F5E7C4"/>
+            </svg>
+
+            <div class="relative z-10 flex flex-col justify-between min-h-[600px]">
+              <!-- Top Header: BURGER City + Warm Cream Book a Table Pill -->
+              <div class="flex items-start justify-between">
+                <div class="leading-none">
+                  <span class="font-chalk text-2xl sm:text-[26px] font-bold tracking-wider text-white block">BURGER</span>
+                  <span class="font-script text-3xl sm:text-[34px] text-chalk-accent -mt-2 pl-4 block">City</span>
+                </div>
+                <button
+                  onclick="openBookingModal()"
+                  class="px-4 py-1.5 rounded-full bg-chalk-cream hover:bg-tangerine-500 text-obsidian-950 hover:text-white text-xs font-bold shadow-md transition-all active:scale-95"
+                >
+                  Book a Table
+                </button>
+              </div>
+
+              <!-- SECTION 1: BURGER (Left List + Juicy Burger Image Right) -->
+              <div class="grid grid-cols-12 items-center gap-2 mt-4">
+                <div class="col-span-7">
+                  <h3 class="font-anton italic text-3xl sm:text-[34px] tracking-wider text-white uppercase leading-none mb-3">
+                    BURGER
+                  </h3>
+                  <div id="chalk-burgers" class="space-y-1.5"></div>
+                </div>
+                <div class="col-span-5 flex justify-end">
+                  <div class="relative group w-32 h-32 sm:w-40 sm:h-40 rounded-full p-1">
+                    <div class="absolute inset-2 rounded-full bg-tangerine-500/20 blur-xl"></div>
+                    <img
+                      src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=85"
+                      onerror="this.src='https://placehold.co/300x300/091813/ffb800?text=Juicy+Burger'"
+                      alt="Juicy Layered Burger"
+                      class="relative w-full h-full object-cover rounded-full border-2 border-chalk-cream/30 shadow-2xl group-hover:scale-108 group-hover:rotate-2 transition-transform duration-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECTION 2: CHIPS (Crispy Bowl Left + Right-Aligned List) -->
+              <div class="grid grid-cols-12 items-center gap-2 my-4">
+                <div class="col-span-5 flex justify-start">
+                  <div class="relative group w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1">
+                    <div class="absolute inset-2 rounded-full bg-golden-500/20 blur-xl"></div>
+                    <img
+                      src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=500&q=85"
+                      onerror="this.src='https://placehold.co/300x300/091813/ffb800?text=Crispy+Chips'"
+                      alt="Bowl of Crispy Golden Chips"
+                      class="relative w-full h-full object-cover rounded-full border-2 border-chalk-cream/30 shadow-2xl group-hover:scale-108 group-hover:-rotate-2 transition-transform duration-500"
+                    />
+                  </div>
+                </div>
+                <div class="col-span-7">
+                  <h3 class="font-anton italic text-3xl sm:text-[34px] tracking-wider text-white uppercase leading-none mb-3">
+                    CHIPS
+                  </h3>
+                  <div id="chalk-chips" class="space-y-1.5"></div>
+                </div>
+              </div>
+
+              <!-- SECTION 3: SHAWARMA (Left List + Loaded Shawarma Wrap Right) -->
+              <div class="grid grid-cols-12 items-center gap-2 mt-2">
+                <div class="col-span-7">
+                  <h3 class="font-anton italic text-3xl sm:text-[32px] tracking-wider text-white uppercase leading-none mb-3">
+                    SHAWARMA
+                  </h3>
+                  <div id="chalk-shawarma" class="space-y-1.5"></div>
+                </div>
+                <div class="col-span-5 flex justify-end">
+                  <div class="relative group w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1">
+                    <div class="absolute inset-2 rounded-full bg-tangerine-500/20 blur-xl"></div>
+                    <img
+                      src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=500&q=85"
+                      onerror="this.src='https://placehold.co/300x300/091813/ffb800?text=Shawarma'"
+                      alt="Loaded Shawarma Wrap"
+                      class="relative w-full h-full object-cover rounded-full border-2 border-chalk-cream/30 shadow-2xl group-hover:scale-108 group-hover:rotate-2 transition-transform duration-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Center: 3 Pagination Dots -->
+              <div class="mt-5 flex items-center justify-center gap-2">
+                <button onclick="setShowcaseHighlight(1)" aria-label="Menu Board Page 1" class="w-2.5 h-2.5 rounded-full bg-tangerine-500 shadow-orange-sm"></button>
+                <button onclick="setShowcaseHighlight(0)" aria-label="Menu Board Page 2" class="w-2 h-2 rounded-full bg-white/35 hover:bg-white/70 transition"></button>
+                <button onclick="setShowcaseHighlight(2)" aria-label="Menu Board Page 3" class="w-2 h-2 rounded-full bg-white/35 hover:bg-white/70 transition"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- =============================================================== -->
+          <!-- RIGHT CARD: FOOD MENU (Delicious • Healthy)                     -->
+          <!-- =============================================================== -->
+          <div
+            id="showcase-card-2"
+            class="lg:col-span-3 xl:col-span-3.5 relative rounded-2xl overflow-hidden border border-white/15 bg-[#110e0c] shadow-card-deep p-4 sm:p-5 flex flex-col justify-between min-h-[540px] transition-all duration-500 hover:-translate-y-1.5"
+          >
+            <!-- Subtle Warm Corner Orange Arcs Matching Design -->
+            <div class="absolute top-16 -right-10 w-36 h-36 rounded-full bg-tangerine-500/25 blur-2xl pointer-events-none"></div>
+            <div class="absolute bottom-14 -right-8 w-32 h-32 rounded-full bg-tangerine-500/20 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col justify-between h-full space-y-4">
+              <!-- Card Header -->
+              <div class="text-center pb-1">
+                <h3 class="font-sans text-xl sm:text-2xl font-extrabold tracking-wider uppercase text-white">
+                  FOOD MENU
+                </h3>
+                <p class="text-[11px] text-[#CFC8C0] tracking-wide">Delicious • Healthy</p>
+              </div>
+
+              <!-- Group 1: MAIN COURSE (Left) + Circular Burger Image (Right) -->
+              <div class="grid grid-cols-12 items-center gap-2">
+                <div class="col-span-7">
+                  <span class="inline-block px-3 py-0.5 rounded-full bg-tangerine-500 text-obsidian-950 text-[10px] font-extrabold tracking-wider uppercase mb-2">
+                    MAIN COURSE
+                  </span>
+                  <div id="food-menu-mains" class="space-y-1"></div>
+                </div>
+                <div class="col-span-5 flex justify-end">
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[3px] bg-gradient-to-tr from-tangerine-500 via-golden-500 to-tangerine-600 shadow-orange-sm">
+                    <img
+                      src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80"
+                      onerror="this.src='https://placehold.co/200x200/17120e/ff8a00?text=Main+Course'"
+                      alt="Main Course Burger"
+                      class="w-full h-full object-cover rounded-full border-2 border-obsidian-950"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group 2: Circular Fruit Salad/Appetizer (Left) + APPETIZERS (Right) -->
+              <div class="grid grid-cols-12 items-center gap-2 pt-2 border-t border-white/10">
+                <div class="col-span-5 flex justify-start">
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[3px] bg-gradient-to-tl from-tangerine-500 via-golden-500 to-tangerine-600 shadow-orange-sm">
+                    <img
+                      src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80"
+                      onerror="this.src='https://placehold.co/200x200/17120e/ffb800?text=Appetizers'"
+                      alt="Fresh Fruit Salad and Appetizers"
+                      class="w-full h-full object-cover rounded-full border-2 border-obsidian-950"
+                    />
+                  </div>
+                </div>
+                <div class="col-span-7">
+                  <span class="inline-block px-3 py-0.5 rounded-full bg-tangerine-500 text-obsidian-950 text-[10px] font-extrabold tracking-wider uppercase mb-2">
+                    APPETIZERS
+                  </span>
+                  <div id="food-menu-appetizers" class="space-y-1"></div>
+                </div>
+              </div>
+
+              <!-- Group 3: BEVERAGES (Left) + Circular Beverages Image (Right) -->
+              <div class="grid grid-cols-12 items-center gap-2 pt-2 border-t border-white/10">
+                <div class="col-span-7">
+                  <span class="inline-block px-3 py-0.5 rounded-full bg-tangerine-500 text-obsidian-950 text-[10px] font-extrabold tracking-wider uppercase mb-2">
+                    BEVERAGES
+                  </span>
+                  <div id="food-menu-beverages" class="space-y-1"></div>
+                </div>
+                <div class="col-span-5 flex justify-end">
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[3px] bg-gradient-to-tr from-tangerine-500 via-golden-500 to-tangerine-600 shadow-orange-sm">
+                    <img
+                      src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=400&q=80"
+                      onerror="this.src='https://placehold.co/200x200/17120e/ff8a00?text=Beverages'"
+                      alt="Fresh Beverages and Shakes"
+                      class="w-full h-full object-cover rounded-full border-2 border-obsidian-950"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Orange Pill Contact Badges -->
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tangerine-500 text-obsidian-950 text-[10px] font-extrabold shadow-sm">
+                  <i data-lucide="phone" class="w-3 h-3"></i>
+                  <span>123-456-7890</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tangerine-500 text-obsidian-950 text-[10px] font-extrabold shadow-sm">
+                  <i data-lucide="map-pin" class="w-3 h-3"></i>
+                  <span>Jodhpur, Palace</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Far Right Circular Arrow -->
+        <button
+          onclick="rotateShowcase(1)"
+          aria-label="Highlight Next Menu Card"
+          class="hidden lg:flex shrink-0 w-10 h-10 rounded-full border border-tangerine-500/75 bg-obsidian-950/75 text-tangerine-500 hover:bg-tangerine-500 hover:text-obsidian-950 items-center justify-center transition-all duration-300 hover:shadow-orange-sm active:scale-90 z-20"
+        >
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. FOOTER (Exact 2-Row Dark Footer)                                    -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="bg-[#080604] border-t border-white/10">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Upper Row -->
+      <div class="py-7 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <!-- Left: Flavoro Logo -->
+        <a href="#home" class="group flex items-center gap-2.5">
+          <div class="w-9 h-9 flex items-center justify-center">
+            <svg viewBox="0 0 48 48" class="w-9 h-9" fill="none">
+              <path d="M13 15C13 10.5 16.8 8 20.5 9.2C22 7.2 26 7.2 27.5 9.2C31.2 8 35 10.5 35 15C35 17.5 33.2 19.2 31 19.6H17C14.8 19.2 13 17.5 13 15Z" stroke="#FF8A00" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 22V39M15 22V27.5C15 29.5 16.4 30.8 18 30.8C19.6 30.8 21 29.5 21 27.5V22" stroke="#FF8A00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M30 31V39M30 22C27.8 22 26.5 24.1 26.5 26.7C26.5 29.3 27.8 31 30 31C32.2 31 33.5 29.3 33.5 26.7C33.5 24.1 32.2 22 30 22Z" stroke="#FFB800" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-brand text-2xl text-white">Flavoro</span>
+            <span class="text-[8px] font-bold tracking-[0.26em] uppercase text-[#CFC8C0] mt-0.5">• RESTAURANT •</span>
+          </div>
+        </a>
+
+        <!-- Center Contact Info with Bright Orange Icons -->
+        <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-8 text-xs sm:text-sm text-[#CFC8C0]">
+          <a href="tel:+8801234567890" class="flex items-center gap-2 hover:text-white transition">
+            <i data-lucide="phone" class="w-4 h-4 text-tangerine-500"></i>
+            <span>+880 123 456 7890</span>
+          </a>
+          <a href="mailto:info@flavoro.com" class="flex items-center gap-2 hover:text-white transition">
+            <i data-lucide="mail" class="w-4 h-4 text-tangerine-500"></i>
+            <span>info@flavoro.com</span>
+          </a>
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-tangerine-500"></i>
+            <span>Jodhpur, Palace, BD</span>
+          </div>
+        </div>
+
+        <!-- Right: 4 Circular Bright Orange Social Buttons -->
+        <div class="flex items-center gap-3">
+          <button onclick="showToast('Connected to Flavoro on Facebook!', 'info')" aria-label="Facebook" class="w-9 h-9 rounded-full bg-tangerine-500 hover:bg-tangerine-400 text-obsidian-950 flex items-center justify-center shadow-orange-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-orange-glow">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </button>
+          <button onclick="showToast('Connected to Flavoro on Instagram!', 'info')" aria-label="Instagram" class="w-9 h-9 rounded-full bg-tangerine-500 hover:bg-tangerine-400 text-obsidian-950 flex items-center justify-center shadow-orange-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-orange-glow">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </button>
+          <button onclick="showToast('Connected to Flavoro on YouTube!', 'info')" aria-label="YouTube" class="w-9 h-9 rounded-full bg-tangerine-500 hover:bg-tangerine-400 text-obsidian-950 flex items-center justify-center shadow-orange-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-orange-glow">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+          </button>
+          <button onclick="showToast('Connected to Flavoro on X!', 'info')" aria-label="Twitter X" class="w-9 h-9 rounded-full bg-tangerine-500 hover:bg-tangerine-400 text-obsidian-950 flex items-center justify-center shadow-orange-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-orange-glow">
+            <i data-lucide="twitter" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lower Row (Thin Horizontal Divider Above) -->
+      <div class="py-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#9e968e]">
+        <p>© 2025 Flavoro Restaurant. All rights reserved.</p>
+        <div class="flex items-center gap-3">
+          <button onclick="showToast('Flavoro Privacy Policy: Your dining & order data stays strictly private.', 'info')" class="hover:text-tangerine-400 transition">Privacy Policy</button>
+          <span class="text-white/25">|</span>
+          <button onclick="showToast('Flavoro Terms & Conditions: Freshly cooked to order with satisfaction guarantee.', 'info')" class="hover:text-tangerine-400 transition">Terms &amp; Conditions</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE FLOATING CART BUTTON (Appears when user adds an item)      -->
+  <!-- ===================================================================== -->
+  <button
+    id="floating-cart-btn"
+    onclick="openCartDrawer()"
+    aria-label="Open Order Cart"
+    class="fixed bottom-6 right-6 z-40 hidden items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-tangerine-500 to-tangerine-600 hover:from-tangerine-400 hover:to-tangerine-500 text-obsidian-950 font-extrabold text-sm shadow-orange-glow transition-all duration-300 hover:scale-105 active:scale-95"
+  >
+    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+    <span>My Order</span>
+    <span id="floating-cart-count" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-obsidian-950 text-golden-400 text-xs font-extrabold flex items-center justify-center">0</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION STACK                                               -->
+  <!-- ===================================================================== -->
+  <div id="toast-stack" class="fixed bottom-6 left-4 sm:left-6 z-[95] flex flex-col gap-2.5 max-w-sm pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER CART DRAWER                                                 -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-[75] bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 z-[80] h-full w-full max-w-md bg-obsidian-900 border-l border-tangerine-500/30 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-tangerine-500"></i>
+        <h3 class="font-serif text-xl font-bold text-white">Your Flavoro Order</h3>
+      </div>
+      <button onclick="closeCartDrawer()" aria-label="Close Cart" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-stone-300 hover:text-white transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Cart Items Container -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-3.5"></div>
+
+    <!-- Drawer Footer: 50% OFF Promo Toggle + Totals + Checkout -->
+    <div class="p-6 border-t border-white/10 bg-obsidian-950 space-y-4">
+      <!-- 50% OFF Special Promo Toggle -->
+      <div class="flex items-center justify-between p-3.5 rounded-2xl bg-tangerine-500/10 border border-tangerine-500/40">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-golden-400">Special Offer: 50% OFF</p>
+          <p class="text-[11px] text-[#CFC8C0]">Apply today's Favourite Food discount</p>
+        </div>
+        <button
+          id="promo-toggle-btn"
+          onclick="toggleCartPromo()"
+          class="px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all"
+        >
+          Apply
+        </button>
+      </div>
+
+      <!-- Summary -->
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-[#CFC8C0]">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div id="cart-discount-row" class="hidden justify-between text-emerald-400 font-semibold">
+          <span>Special Offer (50% OFF)</span>
+          <span id="cart-discount">-$0.00</span>
+        </div>
+        <div class="flex justify-between text-white font-bold text-lg pt-2 border-t border-white/10">
+          <span>Total</span>
+          <span id="cart-total" class="text-tangerine-400">$0.00</span>
+        </div>
+      </div>
+
+      <button
+        onclick="checkoutOrder()"
+        class="btn-shine w-full py-3.5 rounded-full bg-gradient-to-r from-tangerine-500 to-tangerine-600 hover:from-tangerine-400 hover:to-tangerine-500 text-obsidian-950 font-extrabold text-sm tracking-wide shadow-orange-glow transition-all active:scale-95"
+      >
+        Complete Order →
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE BOOK A TABLE MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="booking-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-lg rounded-3xl bg-obsidian-900 border border-tangerine-500/50 shadow-[0_28px_80px_rgba(0,0,0,0.9)] overflow-hidden">
+      <button onclick="closeBookingModal()" aria-label="Close Modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-stone-300 hover:text-white transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Reservation Form View -->
+      <div id="booking-form-view" class="p-6 sm:p-8">
+        <p class="font-brand text-2xl text-tangerine-500">Flavoro Hospitality</p>
+        <h3 class="font-serif text-3xl font-bold text-white mt-0.5">Book a Table</h3>
+        <p class="text-xs sm:text-sm text-[#CFC8C0] mt-1">Reserve your table for an unforgettable culinary experience.</p>
+
+        <form onsubmit="submitBooking(event)" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#CFC8C0] mb-1">Full Name</label>
+              <input id="res-name" type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-white/15 text-sm text-white focus:outline-none focus:border-tangerine-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#CFC8C0] mb-1">Phone Number</label>
+              <input id="res-phone" type="tel" required placeholder="+880 123 456 7890" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-white/15 text-sm text-white focus:outline-none focus:border-tangerine-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#CFC8C0] mb-1">Date</label>
+              <input id="res-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-white/15 text-sm text-white focus:outline-none focus:border-tangerine-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#CFC8C0] mb-1">Guests</label>
+              <select id="res-guests" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-850 border border-white/15 text-sm text-white focus:outline-none focus:border-tangerine-500">
+                <option value="2 Guests">2 Guests</option>
+                <option value="4 Guests" selected>4 Guests</option>
+                <option value="6 Guests">6 Guests</option>
+                <option value="8+ Family Table">8+ Family Table</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Time Slots -->
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#CFC8C0] mb-1.5">Preferred Time</label>
+            <div class="grid grid-cols-4 gap-2">
+              <button type="button" onclick="pickTime(this, '6:30 PM')" class="res-time-btn py-2 rounded-xl text-xs font-bold border border-white/15 bg-obsidian-850 text-stone-300 hover:border-tangerine-500 transition">6:30 PM</button>
+              <button type="button" onclick="pickTime(this, '7:30 PM')" class="res-time-btn py-2 rounded-xl text-xs font-bold border border-tangerine-500 bg-tangerine-500 text-obsidian-950 shadow-orange-sm transition">7:30 PM</button>
+              <button type="button" onclick="pickTime(this, '8:30 PM')" class="res-time-btn py-2 rounded-xl text-xs font-bold border border-white/15 bg-obsidian-850 text-stone-300 hover:border-tangerine-500 transition">8:30 PM</button>
+              <button type="button" onclick="pickTime(this, '9:30 PM')" class="res-time-btn py-2 rounded-xl text-xs font-bold border border-white/15 bg-obsidian-850 text-stone-300 hover:border-tangerine-500 transition">9:30 PM</button>
+            </div>
+          </div>
+
+          <!-- Seating Preference -->
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#CFC8C0] mb-1.5">Seating Preference</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="pickSeat(this, 'Main Hall')" class="res-seat-btn py-2 rounded-xl text-xs font-bold border border-golden-500 bg-golden-500/15 text-golden-400 transition">Main Hall</button>
+              <button type="button" onclick="pickSeat(this, 'Ember Lounge')" class="res-seat-btn py-2 rounded-xl text-xs font-bold border border-white/15 bg-obsidian-850 text-stone-300 hover:border-golden-500 transition">Ember Lounge</button>
+              <button type="button" onclick="pickSeat(this, 'Outdoor Patio')" class="res-seat-btn py-2 rounded-xl text-xs font-bold border border-white/15 bg-obsidian-850 text-stone-300 hover:border-golden-500 transition">Outdoor Patio</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-shine w-full py-3.5 rounded-full bg-gradient-to-r from-tangerine-500 to-tangerine-600 text-obsidian-950 font-extrabold text-sm tracking-wide shadow-orange-glow mt-1">
+            Confirm Reservation
+          </button>
+        </form>
+      </div>
+
+      <!-- Instant Confirmation View -->
+      <div id="booking-success-view" class="hidden p-8 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-400 animate-bounce">
+          <i data-lucide="check" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-serif text-3xl font-bold text-white">Table Confirmed!</h3>
+        <p id="booking-confirm-msg" class="text-sm text-[#CFC8C0] leading-relaxed"></p>
+        <div class="inline-block px-4 py-1.5 rounded-full bg-obsidian-850 border border-tangerine-500/45 text-golden-400 text-xs font-mono tracking-widest">
+          BOOKING ID: <span id="booking-id-code">FLV-2025</span>
+        </div>
+        <div class="pt-2">
+          <button onclick="closeBookingModal()" class="px-8 py-2.5 rounded-full bg-tangerine-500 hover:bg-tangerine-400 text-obsidian-950 font-extrabold text-xs uppercase tracking-wider transition">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE CATEGORY QUICK-MENU MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="category-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-obsidian-900 border border-tangerine-500/50 shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between bg-obsidian-950">
+        <div>
+          <p class="font-brand text-xl text-tangerine-500 leading-none">Flavoro Kitchen</p>
+          <h3 id="cat-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">Category</h3>
+        </div>
+        <button onclick="closeCategoryModal()" aria-label="Close Category Menu" class="w-9 h-9 rounded-full bg-white/5 hover:bg-tangerine-500 text-stone-300 hover:text-obsidian-950 flex items-center justify-center transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="cat-modal-grid" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- EMBER CULINARY STORY PREVIEW MODAL                                     -->
+  <!-- ===================================================================== -->
+  <div id="story-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-xl rounded-3xl bg-obsidian-900 border border-tangerine-500/50 overflow-hidden shadow-2xl">
+      <button onclick="closeStoryModal()" aria-label="Close Story" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-obsidian-950/80 hover:bg-tangerine-500 text-white hover:text-obsidian-950 flex items-center justify-center transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Animated Ambient Culinary Reel Banner -->
+      <div class="relative h-64 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85"
+          onerror="this.src='https://placehold.co/700x400/17120e/ff8a00?text=Ember+Story'"
+          alt="Ember Culinary Craft"
+          class="w-full h-full object-cover scale-105 animate-[pulse_8s_ease-in-out_infinite]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-obsidian-950/40 to-transparent flex flex-col justify-end p-6">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-tangerine-400">
+            <span class="w-2 h-2 rounded-full bg-tangerine-500 animate-ping"></span>
+            Ember • Behind The Flame
+          </span>
+          <h3 class="font-serif text-3xl font-bold text-white mt-1">More Than a Meal — A Story</h3>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-[#CFC8C0] leading-relaxed">
+          Every evening at <strong class="text-white">Flavoro &amp; Ember</strong>, our culinary artisans ignite natural hardwood flames, slow-simmer hand-roasted spices, and plate each dish with genuine warmth. From intimate candlelit dinners to joyous family feasts, good food truly brings people together.
+        </p>
+        <div class="grid grid-cols-3 gap-3 pt-1 text-center">
+          <div class="p-3 rounded-xl bg-obsidian-850 border border-white/10">
+            <p class="font-serif text-lg font-bold text-tangerine-400">01</p>
+            <p class="text-[11px] text-white font-semibold mt-0.5">Exceptional Cuisine</p>
+          </div>
+          <div class="p-3 rounded-xl bg-obsidian-850 border border-white/10">
+            <p class="font-serif text-lg font-bold text-tangerine-400">02</p>
+            <p class="text-[11px] text-white font-semibold mt-0.5">Elegant Atmosphere</p>
+          </div>
+          <div class="p-3 rounded-xl bg-obsidian-850 border border-white/10">
+            <p class="font-serif text-lg font-bold text-tangerine-400">03</p>
+            <p class="text-[11px] text-white font-semibold mt-0.5">Memorable Experiences</p>
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button onclick="closeStoryModal(); openBookingModal();" class="btn-shine px-6 py-2.5 rounded-full bg-tangerine-500 hover:bg-tangerine-400 text-obsidian-950 font-extrabold text-xs uppercase tracking-wider">
+            Book This Experience
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GALLERY / BLOG / CHEF MODAL (For Top Navbar Links)                     -->
+  <!-- ===================================================================== -->
+  <div id="info-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative w-full max-w-3xl rounded-3xl bg-obsidian-900 border border-tangerine-500/45 overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between bg-obsidian-950">
+        <div>
+          <p id="info-modal-eyebrow" class="font-brand text-xl text-tangerine-500 leading-none">Flavoro</p>
+          <h3 id="info-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-0.5">Showcase</h3>
+        </div>
+        <button onclick="closeInfoModal()" aria-label="Close Info Modal" class="w-9 h-9 rounded-full bg-white/5 hover:bg-tangerine-500 text-stone-300 hover:text-obsidian-950 flex items-center justify-center transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="info-modal-body" class="p-6 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: DATA, ANIMATIONS, CAROUSELS, CART & MODALS                 -->
+  <!-- ===================================================================== -->
+  <script>
+    /* -----------------------------------------------------------------------
+       1. EXACT DATA DEFINITIONS
+    ----------------------------------------------------------------------- */
+    const HERO_SLIDES = [
+      {
+        title: 'Grilled Herb Chicken & Pasta',
+        img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        title: 'Flame-Seared Steak Platter',
+        img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85',
+      },
+      {
+        title: 'Spiced Royal Biryani',
+        img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1000&q=85',
+      },
+    ];
+
+    const CATEGORIES = [
+      {
+        name: 'Pizza',
+        img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=320&q=80',
+        dishes: [
+          { id: 'cat-pz1', name: 'Margherita Wood-Fired', priceDisplay: '$9', usd: 9, img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-pz2', name: 'Smoky Pepperoni Feast', priceDisplay: '$12', usd: 12, img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-pz3', name: 'BBQ Grilled Chicken Pizza', priceDisplay: '$13', usd: 13, img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-pz4', name: 'Four Cheese Truffle', priceDisplay: '$11', usd: 11, img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80' },
+        ],
+      },
+      {
+        name: 'Biryani',
+        img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=320&q=80',
+        dishes: [
+          { id: 'cat-br1', name: 'Royal Kacchi Mutton Biryani', priceDisplay: '৳380', usd: 4.5, img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-br2', name: 'Hyderabadi Chicken Dum Biryani', priceDisplay: '৳320', usd: 3.8, img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-br3', name: 'Beef Tehari Special', priceDisplay: '৳290', usd: 3.5, img: 'https://images.unsplash.com/photo-1599043513900-ed6fe01d3833?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-br4', name: 'Prawn Saffron Biryani', priceDisplay: '৳420', usd: 5.0, img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80' },
+        ],
+      },
+      {
+        name: 'Burgers',
+        img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=320&q=80',
+        dishes: [
+          { id: 'cat-bg1', name: 'Chicken Burger', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-bg2', name: 'Beef Burger', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-bg3', name: 'Double Decker Burger', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-bg4', name: 'Crispy Spicy Chicken Burger', priceDisplay: '$6', usd: 6, img: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=400&q=80' },
+        ],
+      },
+      {
+        name: 'Cakes',
+        img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=320&q=80',
+        dishes: [
+          { id: 'cat-ck1', name: 'Belgian Chocolate Fudge Cake', priceDisplay: '$6', usd: 6, img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-ck2', name: 'Red Velvet Cream Slice', priceDisplay: '$5.50', usd: 5.5, img: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-ck3', name: 'Berry Cheesecake', priceDisplay: '$6.50', usd: 6.5, img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-ck4', name: 'Caramel Tiramisu', priceDisplay: '$6', usd: 6, img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=400&q=80' },
+        ],
+      },
+      {
+        name: 'Fast Food',
+        img: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=320&q=80',
+        dishes: [
+          { id: 'cat-ff1', name: 'Burger & Crispy Fries Combo', priceDisplay: '$8', usd: 8, img: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-ff2', name: 'Golden Chicken Nuggets', priceDisplay: '৳300', usd: 3.5, img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-ff3', name: 'Mixed Grill Shawarma', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-ff4', name: 'Loaded Cheesy Fries', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80' },
+        ],
+      },
+      {
+        name: 'Rice Dishes',
+        img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=320&q=80',
+        dishes: [
+          { id: 'cat-rc1', name: 'Wok-Tossed Chicken Fried Rice', priceDisplay: '৳280', usd: 3.5, img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-rc2', name: 'Saffron Pilaf & Grilled Skewers', priceDisplay: '$9', usd: 9, img: 'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-rc3', name: 'Garlic Butter Prawn Rice Bowl', priceDisplay: '$10', usd: 10, img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-rc4', name: 'Herbed Mediterranean Rice', priceDisplay: '$7', usd: 7, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80' },
+        ],
+      },
+      {
+        name: 'Bangladeshi',
+        img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=320&q=80',
+        dishes: [
+          { id: 'cat-bd1', name: 'Shorshe Ilish & Steamed Rice', priceDisplay: '৳550', usd: 6.5, img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-bd2', name: 'Dhaka Bhuna Khichuri & Beef', priceDisplay: '৳420', usd: 5.0, img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-bd3', name: 'Kala Bhuna Slow-Spiced Beef', priceDisplay: '৳480', usd: 5.8, img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80' },
+          { id: 'cat-bd4', name: 'Chicken Roast & Polao Platter', priceDisplay: '৳390', usd: 4.8, img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80' },
+        ],
+      },
+    ];
+
+    const PROMO_SLIDES = [
+      {
+        badge: 'Special Offer',
+        headlineHtml: 'Get <span class="text-golden-500 font-extrabold">50% off</span><span class="block text-2xl sm:text-[29px] mt-1 font-bold text-white">on Your Favourite Food!</span>',
+        caption: "Good food brings people together, Don't miss out!",
+        img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85',
+        splashHtml: '<span class="block">Fresh</span><span class="block">Tasty <span class="text-xl font-bold">&amp;</span></span><span class="block">Healthy <span class="text-2xl">♡</span></span>',
+      },
+      {
+        badge: 'Weekend Feast',
+        headlineHtml: 'Flat <span class="text-golden-500 font-extrabold">50% off</span><span class="block text-2xl sm:text-[29px] mt-1 font-bold text-white">on Grilled Combos &amp; Platters!</span>',
+        caption: 'Freshly flame-seared dishes with chilled drinks & crispy fries.',
+        img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85',
+        splashHtml: '<span class="block">Hot</span><span class="block">Smoky <span class="text-xl font-bold">&amp;</span></span><span class="block">Juicy <span class="text-2xl">♡</span></span>',
+      },
+    ];
+
+    /* Exact BURGER City Menu Data */
+    const BURGER_CITY_DATA = {
+      burgers: [
+        { id: 'bc-b1', name: 'Chicken Burger', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80' },
+        { id: 'bc-b2', name: 'Beef Burger', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80' },
+        { id: 'bc-b3', name: 'Double Decker Burger', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80' },
+      ],
+      chips: [
+        { id: 'bc-c1', name: 'Chicken & Chips', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80' },
+        { id: 'bc-c2', name: 'Turkey & Chips', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80' },
+        { id: 'bc-c3', name: 'French Fries', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80' },
+      ],
+      shawarma: [
+        { id: 'bc-s1', name: 'Turkey Shawarma', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=300&q=80' },
+        { id: 'bc-s2', name: 'Beef Shawarma', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=300&q=80' },
+        { id: 'bc-s3', name: 'Mixed Grill Shawarma', priceDisplay: '$5', usd: 5, img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=300&q=80' },
+      ],
+    };
+
+    /* Exact FOOD MENU Data (৳ Prices) */
+    const FOOD_MENU_DATA = {
+      mains: [
+        { id: 'fm-m1', name: 'Cheeseburger', priceDisplay: '৳200', usd: 2.0, img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-m2', name: 'Cheese Sandwich', priceDisplay: '৳250', usd: 2.5, img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-m3', name: 'Chicken burgers', priceDisplay: '৳300', usd: 3.0, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-m4', name: 'Spicy chicken', priceDisplay: '৳350', usd: 3.5, img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-m5', name: 'Hot dog', priceDisplay: '৳350', usd: 3.5, img: 'https://images.unsplash.com/photo-1612392062422-ef19b42f74df?auto=format&fit=crop&w=300&q=80' },
+      ],
+      appetizers: [
+        { id: 'fm-a1', name: 'Fruit Salad', priceDisplay: '৳100', usd: 1.0, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-a2', name: 'Cocktails', priceDisplay: '৳200', usd: 2.0, img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-a3', name: 'Nuggets', priceDisplay: '৳300', usd: 3.0, img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-a4', name: 'Sandwich', priceDisplay: '৳100', usd: 1.0, img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-a5', name: 'French Fries', priceDisplay: '৳250', usd: 2.5, img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80' },
+      ],
+      beverages: [
+        { id: 'fm-b1', name: 'Milk Shake', priceDisplay: '৳50', usd: 0.5, img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-b2', name: 'Iced Tea', priceDisplay: '৳60', usd: 0.6, img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-b3', name: 'Orange Juice', priceDisplay: '৳70', usd: 0.7, img: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-b4', name: 'Lemon Tea', priceDisplay: '৳20', usd: 0.2, img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80' },
+        { id: 'fm-b5', name: 'Coffee', priceDisplay: '৳90', usd: 0.9, img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80' },
+      ],
+    };
+
+    /* -----------------------------------------------------------------------
+       2. STATE VARIABLES
+    ----------------------------------------------------------------------- */
+    let currentHeroIdx = 0;
+    let currentPromoIdx = 0;
+    let highlightedShowcase = 1; // 0 = Ember, 1 = Burger City, 2 = Food Menu
+    let cart = [];
+    let promoDiscountActive = false;
+    let chosenTime = '7:30 PM';
+    let chosenSeat = 'Main Hall';
+    let heroAutoTimer = null;
+
+    /* -----------------------------------------------------------------------
+       3. RENDER FUNCTIONS
+    ----------------------------------------------------------------------- */
+    function renderCategoryCarousel() {
+      const container = document.getElementById('category-carousel');
+      container.innerHTML = CATEGORIES.map(
+        (cat) => `
+        <button
+          onclick="openCategoryModal('${cat.name}')"
+          class="group flex flex-col items-center shrink-0 focus:outline-none cursor-pointer"
+        >
+          <div class="w-[74px] h-[74px] sm:w-[86px] sm:h-[86px] rounded-full p-[3px] bg-white shadow-[0_10px_24px_rgba(0,0,0,0.65)] group-hover:shadow-orange-glow group-hover:bg-tangerine-400 transition-all duration-300 group-hover:-translate-y-1.5">
+            <div class="w-full h-full rounded-full overflow-hidden bg-obsidian-900">
+              <img
+                src="${cat.img}"
+                onerror="this.src='https://placehold.co/160x160/17120e/ff8a00?text=${encodeURIComponent(cat.name)}'"
+                alt="${cat.name}"
+                class="w-full h-full object-cover group-hover:scale-115 transition-transform duration-500"
+              />
+            </div>
+          </div>
+          <div class="category-brush-pill mt-2 px-3.5 py-0.5 border border-tangerine-500/15 group-hover:border-tangerine-500/60 transition">
+            <span class="font-brand text-sm sm:text-[15px] text-[#f5efe6] group-hover:text-golden-400 transition whitespace-nowrap">
+              ${cat.name}
+            </span>
+          </div>
+        </button>
+      `
+      ).join('');
+    }
+
+    function renderChalkList(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items
+        .map(
+          (item) => `
+          <div
+            onclick="addToCart('${item.id}', '${item.name.replace(/'/g, "\\'")}', '${item.priceDisplay}', ${item.usd}, '${item.img}')"
+            class="group flex items-end justify-between text-[12.5px] sm:text-[13px] py-1 px-1.5 -mx-1.5 rounded-lg hover:bg-tangerine-500/15 cursor-pointer transition-all"
+          >
+            <span class="text-[#eae6df] group-hover:text-tangerine-400 font-medium transition truncate">${item.name}</span>
+            <span class="dotted-leader"></span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="font-bold text-white group-hover:text-golden-400 transition">${item.priceDisplay}</span>
+              <span class="opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 px-1.5 py-0.5 rounded-full bg-tangerine-500 text-obsidian-950 text-[9px] font-extrabold transition-all">
+                + Add
+              </span>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function renderFoodMenuList(containerId, items) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items
+        .map(
+          (item) => `
+          <div
+            onclick="addToCart('${item.id}', '${item.name.replace(/'/g, "\\'")}', '${item.priceDisplay}', ${item.usd}, '${item.img}')"
+            class="group flex items-center justify-between text-[11px] py-0.5 px-1.5 -mx-1.5 rounded-md hover:bg-tangerine-500/15 cursor-pointer transition"
+          >
+            <span class="text-[#e0dad2] group-hover:text-tangerine-400 truncate transition">${item.name}</span>
+            <div class="flex items-center gap-1.5 shrink-0 ml-1">
+              <span class="font-semibold text-white group-hover:text-golden-400">${item.priceDisplay}</span>
+              <span class="hidden group-hover:inline-block px-1.5 py-[1px] rounded-full bg-tangerine-500 text-obsidian-950 text-[8.5px] font-extrabold">+ Add</span>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    /* -----------------------------------------------------------------------
+       4. HERO CAROUSEL & SPECIAL OFFER CAROUSEL
+    ----------------------------------------------------------------------- */
+    function setHeroSlide(index) {
+      currentHeroIdx = index;
+      const slide = HERO_SLIDES[index];
+      const img = document.getElementById('hero-dish-img');
+      const tag = document.getElementById('hero-dish-tag');
+
+      img.style.opacity = '0';
+      img.style.transform = 'scale(0.96)';
+
+      setTimeout(() => {
+        img.src = slide.img;
+        img.alt = slide.title;
+        tag.textContent = slide.title;
+        img.style.opacity = '1';
+        img.style.transform = 'scale(1.05)';
+      }, 220);
+
+      for (let i = 0; i < HERO_SLIDES.length; i++) {
+        const dot = document.getElementById(`hero-dot-${i}`);
+        if (i === index) {
+          dot.className = 'w-3 h-3 rounded-full bg-tangerine-500 shadow-orange-sm transition-all duration-300 cursor-pointer';
+        } else {
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-white/60 transition-all duration-300 cursor-pointer';
+        }
+      }
+    }
+
+    function togglePromoSlide() {
+      currentPromoIdx = (currentPromoIdx + 1) % PROMO_SLIDES.length;
+      const slide = PROMO_SLIDES[currentPromoIdx];
+      const container = document.getElementById('promo-slide-container');
+
+      container.style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('promo-badge').textContent = slide.badge;
+        document.getElementById('promo-headline').innerHTML = slide.headlineHtml;
+        document.getElementById('promo-caption').textContent = slide.caption;
+        document.getElementById('promo-img').src = slide.img;
+        document.getElementById('promo-splash-text').innerHTML = slide.splashHtml;
+        container.style.opacity = '1';
+      }, 220);
+    }
+
+    function scrollCategories(amount) {
+      document.getElementById('category-carousel').scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    /* -----------------------------------------------------------------------
+       5. 3-CARD SHOWCASE SPOTLIGHT ROTATION
+    ----------------------------------------------------------------------- */
+    function rotateShowcase(dir) {
+      highlightedShowcase = (highlightedShowcase + dir + 3) % 3;
+      setShowcaseHighlight(highlightedShowcase);
+    }
+
+    function setShowcaseHighlight(idx) {
+      highlightedShowcase = idx;
+      for (let i = 0; i < 3; i++) {
+        const card = document.getElementById(`showcase-card-${i}`);
+        if (!card) continue;
+        if (i === idx) {
+          card.classList.add('showcase-spotlight', 'scale-[1.02]');
+          card.classList.remove('opacity-85');
+        } else {
+          card.classList.remove('showcase-spotlight', 'scale-[1.02]');
+          card.classList.add('opacity-85');
+        }
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       6. CART ENGINE & FLOATING CART BUTTON
+    ----------------------------------------------------------------------- */
+    function addToCart(id, name, priceDisplay, usd, img) {
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, priceDisplay, usd, qty: 1, img });
+      }
+      updateCartUI();
+      showFloatingCart(true);
+      showToast(`Added ${name} (${priceDisplay}) to your order`, 'success');
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter((i) => i.id !== id);
+      updateCartUI();
+    }
+
+    function toggleCartPromo() {
+      promoDiscountActive = !promoDiscountActive;
+      updateCartUI();
+      showToast(
+        promoDiscountActive ? '50% OFF Special Offer applied!' : '50% OFF promo removed.',
+        promoDiscountActive ? 'success' : 'info'
+      );
+    }
+
+    function orderWithPromo() {
+      promoDiscountActive = true;
+      if (cart.length === 0) {
+        // Pre-populate a signature dish if cart is empty so user immediately sees the 50% OFF value
+        cart.push({
+          id: 'promo-platter',
+          name: 'Grilled Herb Chicken & Fries Platter',
+          priceDisplay: '$12',
+          usd: 12,
+          qty: 1,
+          img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80',
+        });
+      }
+      updateCartUI();
+      showFloatingCart(false);
+      openCartDrawer();
+      showToast('Special Offer 50% OFF pre-applied to your cart!', 'success');
+    }
+
+    function showFloatingCart(animate) {
+      const btn = document.getElementById('floating-cart-btn');
+      btn.classList.remove('hidden');
+      btn.classList.add('inline-flex');
+      if (animate) {
+        btn.classList.remove('pop-scale');
+        void btn.offsetWidth;
+        btn.classList.add('pop-scale');
+      }
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('floating-cart-count').textContent = totalCount;
+
+      const floatBtn = document.getElementById('floating-cart-btn');
+      if (totalCount > 0) {
+        floatBtn.classList.remove('hidden');
+        floatBtn.classList.add('inline-flex');
+      }
+
+      const list = document.getElementById('cart-items-container');
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-[#CFC8C0]">
+            <div class="w-16 h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mb-4">
+              <i data-lucide="shopping-bag" class="w-7 h-7 text-tangerine-500"></i>
+            </div>
+            <p class="font-serif text-lg font-bold text-white">Your cart is empty</p>
+            <p class="text-xs text-[#CFC8C0] mt-1 max-w-[220px]">Click any dish from our Category Carousel or Special Menu boards to add it.</p>
+          </div>
+        `;
+      } else {
+        list.innerHTML = cart
+          .map(
+            (item) => `
+            <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-obsidian-850 border border-white/10">
+              <img
+                src="${item.img}"
+                onerror="this.src='https://placehold.co/96x96/17120e/ff8a00?text=Dish'"
+                alt="${item.name}"
+                class="w-14 h-14 rounded-xl object-cover shrink-0 border border-tangerine-500/30"
+              />
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold text-white truncate">${item.name}</p>
+                <p class="text-xs text-golden-400 font-semibold">${item.priceDisplay} each</p>
+                <div class="flex items-center gap-2 mt-2">
+                  <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded-md bg-white/10 hover:bg-tangerine-500 hover:text-obsidian-950 text-white font-bold text-xs flex items-center justify-center transition">−</button>
+                  <span class="text-xs font-bold text-white w-5 text-center">${item.qty}</span>
+                  <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded-md bg-white/10 hover:bg-tangerine-500 hover:text-obsidian-950 text-white font-bold text-xs flex items-center justify-center transition">+</button>
+                </div>
+              </div>
+              <button onclick="removeItem('${item.id}')" aria-label="Remove item" class="p-1.5 text-stone-400 hover:text-tangerine-500 transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      const subtotal = cart.reduce((acc, item) => acc + item.usd * item.qty, 0);
+      const discount = promoDiscountActive ? subtotal * 0.5 : 0;
+      const total = Math.max(0, subtotal - discount);
+
+      document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('cart-discount').textContent = `-$${discount.toFixed(2)}`;
+      document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+
+      const discountRow = document.getElementById('cart-discount-row');
+      const promoBtn = document.getElementById('promo-toggle-btn');
+
+      if (promoDiscountActive) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        promoBtn.textContent = 'Applied ✓';
+        promoBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-500 text-obsidian-950 transition-all';
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+        promoBtn.textContent = 'Apply';
+        promoBtn.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-tangerine-500 hover:bg-tangerine-400 text-obsidian-950 transition-all';
+      }
+
+      lucide.createIcons();
+    }
+
+    function openCartDrawer() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      setTimeout(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => backdrop.classList.add('hidden'), 300);
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        showToast('Please add at least one dish to checkout!', 'error');
+        return;
+      }
+      const orderRef = Math.floor(1000 + Math.random() * 9000);
+      cart = [];
+      promoDiscountActive = false;
+      updateCartUI();
+      closeCartDrawer();
+      showToast(`Order #FLV-${orderRef} placed! Freshly preparing in Flavoro kitchen.`, 'success');
+    }
+
+    /* -----------------------------------------------------------------------
+       7. MODALS: BOOKING, CATEGORY QUICK-MENU, EMBER STORY, INFO (GALLERY/BLOG/CHEF)
+    ----------------------------------------------------------------------- */
+    function openBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      document.getElementById('booking-form-view').classList.remove('hidden');
+      document.getElementById('booking-success-view').classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function pickTime(btn, val) {
+      chosenTime = val;
+      document.querySelectorAll('.res-time-btn').forEach((el) => {
+        el.className = 'res-time-btn py-2 rounded-xl text-xs font-bold border border-white/15 bg-obsidian-850 text-stone-300 hover:border-tangerine-500 transition';
+      });
+      btn.className = 'res-time-btn py-2 rounded-xl text-xs font-bold border border-tangerine-500 bg-tangerine-500 text-obsidian-950 shadow-orange-sm transition';
+    }
+
+    function pickSeat(btn, val) {
+      chosenSeat = val;
+      document.querySelectorAll('.res-seat-btn').forEach((el) => {
+        el.className = 'res-seat-btn py-2 rounded-xl text-xs font-bold border border-white/15 bg-obsidian-850 text-stone-300 hover:border-golden-500 transition';
+      });
+      btn.className = 'res-seat-btn py-2 rounded-xl text-xs font-bold border border-golden-500 bg-golden-500/15 text-golden-400 transition';
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('res-name').value.trim();
+      const date = document.getElementById('res-date').value;
+      const guests = document.getElementById('res-guests').value;
+      const idCode = `FLV-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      document.getElementById('booking-id-code').textContent = idCode;
+      document.getElementById('booking-confirm-msg').innerHTML = `
+        Thank you, <strong class="text-white">${name}</strong>! Your table for <strong class="text-golden-400">${guests}</strong>
+        in our <strong class="text-white">${chosenSeat}</strong> is confirmed for
+        <strong class="text-white">${date}</strong> at <strong class="text-tangerine-400">${chosenTime}</strong>.
+      `;
+
+      document.getElementById('booking-form-view').classList.add('hidden');
+      document.getElementById('booking-success-view').classList.remove('hidden');
+      showToast(`Reservation ${idCode} confirmed for ${chosenTime}!`, 'success');
+      lucide.createIcons();
+    }
+
+    function openCategoryModal(categoryName) {
+      const cat = CATEGORIES.find((c) => c.name === categoryName);
+      if (!cat) return;
+
+      document.getElementById('cat-modal-title').textContent = `${cat.name} Specialties`;
+      const grid = document.getElementById('cat-modal-grid');
+      grid.innerHTML = cat.dishes
+        .map(
+          (dish) => `
+          <div class="group rounded-2xl bg-obsidian-850 border border-white/10 hover:border-tangerine-500/60 overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1">
+            <div class="h-36 overflow-hidden">
+              <img
+                src="${dish.img}"
+                onerror="this.src='https://placehold.co/400x260/17120e/ff8a00?text=${encodeURIComponent(dish.name)}'"
+                alt="${dish.name}"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-white truncate">${dish.name}</h4>
+                <p class="text-xs font-extrabold text-golden-400 mt-0.5">${dish.priceDisplay}</p>
+              </div>
+              <button
+                onclick="addToCart('${dish.id}', '${dish.name.replace(/'/g, "\\'")}', '${dish.priceDisplay}', ${dish.usd}, '${dish.img}')"
+                class="px-3.5 py-2 rounded-full bg-tangerine-500 hover:bg-tangerine-400 text-obsidian-950 text-xs font-extrabold shrink-0 transition active:scale-95"
+              >
+                Add to Order
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      const modal = document.getElementById('category-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCategoryModal() {
+      const modal = document.getElementById('category-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openStoryModal() {
+      const modal = document.getElementById('story-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStoryModal() {
+      const modal = document.getElementById('story-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openInfoModal(type) {
+      const modal = document.getElementById('info-modal');
+      const eyebrow = document.getElementById('info-modal-eyebrow');
+      const title = document.getElementById('info-modal-title');
+      const body = document.getElementById('info-modal-body');
+
+      if (type === 'gallery') {
+        eyebrow.textContent = 'Visual Feast';
+        title.textContent = 'Flavoro Gallery';
+        const photos = [
+          'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80',
+          'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80',
+        ];
+        body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">${photos
+          .map(
+            (src, i) => `
+            <div class="rounded-2xl overflow-hidden aspect-[4/3] border border-white/10 group">
+              <img src="${src}" onerror="this.src='https://placehold.co/400x300/17120e/ff8a00?text=Flavoro+${i + 1}'" alt="Flavoro Gallery ${i + 1}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            </div>`
+          )
+          .join('')}</div>`;
+      } else if (type === 'chef') {
+        eyebrow.textContent = 'Culinary Masters';
+        title.textContent = 'Meet Our Head Chefs';
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="rounded-2xl bg-obsidian-850 border border-white/10 p-5 flex gap-4 items-center">
+              <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/150x150/17120e/ff8a00?text=Chef'" alt="Executive Chef" class="w-20 h-20 rounded-2xl object-cover border-2 border-tangerine-500/60 shrink-0" />
+              <div>
+                <h4 class="font-serif text-lg font-bold text-white">Chef Arif Rahman</h4>
+                <p class="text-xs text-tangerine-400 font-semibold">Executive Grill & Heritage Chef</p>
+                <p class="text-xs text-[#CFC8C0] mt-1.5">18 years crafting flame-roasted signatures and royal Bangladeshi biryanis.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-obsidian-850 border border-white/10 p-5 flex gap-4 items-center">
+              <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=300&q=80" onerror="this.src='https://placehold.co/150x150/17120e/ffb800?text=Chef'" alt="Pastry Chef" class="w-20 h-20 rounded-2xl object-cover border-2 border-golden-500/60 shrink-0" />
+              <div>
+                <h4 class="font-serif text-lg font-bold text-white">Chef Nadia Karim</h4>
+                <p class="text-xs text-golden-400 font-semibold">Artisan Pasta & Patisserie Lead</p>
+                <p class="text-xs text-[#CFC8C0] mt-1.5">Master of hand-made sauces, wood-fired doughs, and decadent desserts.</p>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        eyebrow.textContent = 'Flavoro Journal';
+        title.textContent = 'Latest Culinary Stories';
+        body.innerHTML = `
+          <div class="space-y-4">
+            <article class="p-4 rounded-2xl bg-obsidian-850 border border-white/10">
+              <span class="text-[11px] font-bold uppercase text-tangerine-400">Kitchen Secrets</span>
+              <h4 class="font-serif text-lg font-bold text-white mt-1">How We Char-Grill Our Signature Herb Chicken to Perfection</h4>
+              <p class="text-xs text-[#CFC8C0] mt-1.5 leading-relaxed">A 24-hour rosemary, smoked paprika, and cold-pressed olive oil marinade locks in tenderness before meeting glowing oak embers.</p>
+            </article>
+            <article class="p-4 rounded-2xl bg-obsidian-850 border border-white/10">
+              <span class="text-[11px] font-bold uppercase text-golden-400">Behind the Spice</span>
+              <h4 class="font-serif text-lg font-bold text-white mt-1">Blending Traditional Bangladeshi Spices with Modern Plating</h4>
+              <p class="text-xs text-[#CFC8C0] mt-1.5 leading-relaxed">Discover how freshly toasted cardamom, saffron, and mustard oil elevate our Jodhpur Palace tasting menu.</p>
+            </article>
+          </div>`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById('info-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    /* -----------------------------------------------------------------------
+       8. TOAST NOTIFICATIONS (No alert() or confirm())
+    ----------------------------------------------------------------------- */
+    function showToast(msg, type = 'info') {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      const borderClass =
+        type === 'success'
+          ? 'border-emerald-500/60'
+          : type === 'error'
+          ? 'border-red-500/60'
+          : 'border-tangerine-500/60';
+      const iconName = type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-circle' : 'sparkles';
+      const iconColor = type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-red-400' : 'text-tangerine-400';
+
+      el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-obsidian-900/95 backdrop-blur-md border ${borderClass} shadow-2xl text-xs sm:text-sm font-medium text-white transform translate-y-4 opacity-0 transition-all duration-300`;
+      el.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0 ${iconColor}"></i><span>${msg}</span>`;
+
+      stack.appendChild(el);
+      lucide.createIcons();
+
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        el.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => el.remove(), 320);
+      }, 3200);
+    }
+
+    /* -----------------------------------------------------------------------
+       9. AMBIENT SPICE / BOKEH CANVAS, 3D HERO TILT & SCROLL EFFECTS
+    ----------------------------------------------------------------------- */
+    function initSpiceCanvas() {
+      const canvas = document.getElementById('spice-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resize() {
+        canvas.width = canvas.parentElement.offsetWidth;
+        canvas.height = canvas.parentElement.offsetHeight;
+      }
+
+      function populate() {
+        particles = [];
+        const count = window.innerWidth < 640 ? 22 : 44;
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.4 + 0.8,
+            vy: -(Math.random() * 0.48 + 0.14),
+            vx: (Math.random() - 0.5) * 0.25,
+            alpha: Math.random() * 0.55 + 0.15,
+            rgb: Math.random() > 0.4 ? '255, 138, 0' : '255, 184, 0',
+          });
+        }
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.y * 0.015) * 0.16;
+          if (p.y < -8) {
+            p.y = canvas.height + 8;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.rgb}, ${p.alpha})`;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = `rgba(${p.rgb}, 0.8)`;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      resize();
+      populate();
+      loop();
+      window.addEventListener('resize', () => {
+        resize();
+        populate();
+      });
+    }
+
+    function initHeroTilt() {
+      const hero = document.getElementById('home');
+      const plate = document.getElementById('hero-plate-wrapper');
+      if (!hero || !plate) return;
+
+      hero.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 1024) return;
+        const rect = hero.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        plate.style.transform = `perspective(1000px) rotateY(${nx * 11}deg) rotateX(${-ny * 11}deg) translate3d(${nx * 12}px, ${ny * 12}px, 0)`;
+      });
+
+      hero.addEventListener('mouseleave', () => {
+        plate.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translate3d(0,0,0)';
+      });
+    }
+
+    function initScrollMechanics() {
+      const nav = document.getElementById('navbar');
+      const bar = document.getElementById('scroll-bar');
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
+
+        if (y > 28) {
+          nav.classList.add('bg-obsidian-950/95', 'shadow-2xl', 'border-tangerine-500/20');
+          nav.classList.remove('bg-obsidian-950/70');
+        } else {
+          nav.classList.remove('bg-obsidian-950/95', 'shadow-2xl', 'border-tangerine-500/20');
+          nav.classList.add('bg-obsidian-950/70');
+        }
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    /* -----------------------------------------------------------------------
+       10. INITIALIZATION
+    ----------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Default date for reservation modal
+      const dateInput = document.getElementById('res-date');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        dateInput.min = today;
+      }
+
+      // Render dynamic menus & carousels
+      renderCategoryCarousel();
+      renderChalkList('chalk-burgers', BURGER_CITY_DATA.burgers);
+      renderChalkList('chalk-chips', BURGER_CITY_DATA.chips);
+      renderChalkList('chalk-shawarma', BURGER_CITY_DATA.shawarma);
+      renderFoodMenuList('food-menu-mains', FOOD_MENU_DATA.mains);
+      renderFoodMenuList('food-menu-appetizers', FOOD_MENU_DATA.appetizers);
+      renderFoodMenuList('food-menu-beverages', FOOD_MENU_DATA.beverages);
+      updateCartUI();
+
+      // Effects & Icons
+      initHeroTilt();
+      initScrollMechanics();
+      lucide.createIcons();
+
+      // Gentle auto-cycle for Hero Dishes every 7 seconds
+      heroAutoTimer = setInterval(() => {
+        setHeroSlide((currentHeroIdx + 1) % HERO_SLIDES.length);
+      }, 7000);
+
+      // Escape key closes any open modal or drawer
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeBookingModal();
+          closeCartDrawer();
+          closeCategoryModal();
+          closeStoryModal();
+          closeInfoModal();
+        }
+      });
+    });
+
+    window.onload = function () {
+      initSpiceCanvas();
+    };
+  </script>
+</body>
+</html>
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-24T00:44:50+05:00.
+</ADDITIONAL_METADATA>

@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    /* Warm Obsidian Surfaces */
+    --bg-canvas: #070504;
+    --bg-surface: #120F0D;
+    --bg-elevated: #1B1613;
+    --bg-recessed: #0C0908;
+
+    /* Vibrant Flame Orange & Honey Gold Accents (Appetizing Restaurant Palette) */
+    --accent-primary: #FF5500;
+    --accent-hover: #E64A00;
+    --accent-gold: #FFB300;
+    --accent-soft: rgba(255, 85, 0, 0.16);
+
+    /* Typography */
+    --text-primary: #FFFFFF;
+    --text-body: #E2DDD7;
+    --text-muted: #A39C94;
+    --text-on-gold: #0A0705;
+
+    /* Borders & Glassmorphism */
+    --glass-bg: rgba(18, 14, 11, 0.82);
+    --border-subtle: rgba(255, 255, 255, 0.10);
+    --border-accent: rgba(255, 85, 0, 0.50);
+    --glow-primary: 0 10px 32px rgba(255, 85, 0, 0.42);
+
+    /* Typography Fonts */
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-script: 'Kaushan Script', cursive;
+    --font-sans: 'Poppins', sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Custom Warm Obsidian Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070504;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a180b;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF5500;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Warm Restaurant Interior Bokeh Background */
+.bokeh-backdrop {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 148, 30, 0.22) 0%, transparent 26%),
+    radial-gradient(circle at 28% 8%, rgba(255, 184, 0, 0.14) 0%, transparent 22%),
+    radial-gradient(circle at 74% 25%, rgba(255, 120, 0, 0.18) 0%, transparent 32%),
+    radial-gradient(circle at 88% 72%, rgba(255, 138, 0, 0.14) 0%, transparent 28%),
+    linear-gradient(180deg, #0b0806 0%, #110d0a 50%, #090705 100%);
+}
+
+/* Emerald-Charcoal Chalkboard Texture for BURGER City */
+.chalkboard-bg {
+  background-color: #091813;
+  background-image:
+    radial-gradient(ellipse at 25% 18%, rgba(28, 78, 58, 0.38) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 78%, rgba(20, 62, 46, 0.34) 0%, transparent 52%),
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 18px 18px;
+}
+
+/* Button Shine Micro-Interaction */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  left: 150%;
+}
+
+/* Animated Orange Underline for Nav Links */
+.nav-item {
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: #ff8a00;
+  border-radius: 999px;
+  transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-item:hover::after,
+.nav-item.active::after {
+  width: 100%;
+}
+
+/* Floating Fresh Basil Leaves Keyframes */
+@keyframes leafDriftA {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-14deg);
+  }
+  50% {
+    transform: translate(8px, -14px) rotate(-4deg);
+  }
+}
+@keyframes leafDriftB {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(18deg);
+  }
+  50% {
+    transform: translate(-10px, 12px) rotate(8deg);
+  }
+}
+.leaf-float-a {
+  animation: leafDriftA 5.8s ease-in-out infinite;
+}
+.leaf-float-b {
+  animation: leafDriftB 6.6s ease-in-out infinite;
+}
+
+/* Rising Steam Wisps on Hero Platter */
+@keyframes steamRise {
+  0% {
+    transform: translateY(14px) scaleX(0.85);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.44;
+  }
+  75% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: translateY(-58px) scaleX(1.45);
+    opacity: 0;
+  }
+}
+.steam-wisp {
+  animation: steamRise 3.5s ease-out infinite;
+  filter: blur(9px);
+}
+.steam-delay-1 {
+  animation-delay: 1.1s;
+}
+.steam-delay-2 {
+  animation-delay: 2.2s;
+}
+
+/* Subtle Hero Dish Crossfade */
+.hero-dish-fade {
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Dotted Leader Line for Menu Cards */
+.dotted-leader {
+  flex-grow: 1;
+  border-bottom: 1.5px dotted rgba(255, 255, 255, 0.35);
+  margin: 0 7px 4px 7px;
+  min-width: 14px;
+}
+
+/* Brushed Ribbon Label under Category Circles */
+.category-brush-pill {
+  background: linear-gradient(90deg, rgba(40, 26, 12, 0.85), rgba(56, 36, 16, 0.95), rgba(34, 22, 10, 0.85));
+  clip-path: polygon(5% 6%, 97% 0%, 100% 88%, 2% 100%);
+}
+
+/* Tilted Brush Tag for "Special Offer" */
+.special-offer-ribbon {
+  background: linear-gradient(95deg, #ff9900 0%, #ffb800 65%, #facc15 100%);
+  clip-path: polygon(3% 10%, 98% 0%, 95% 92%, 0% 100%);
+}
+
+/* Cart Badge Bounce */
+@keyframes popScale {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.36); }
+  100% { transform: scale(1); }
+}
+.pop-scale {
+  animation: popScale 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Spotlight Ring for Active Menu Card */
+.showcase-spotlight {
+  box-shadow: 0 0 0 1.5px rgba(255, 184, 0, 0.65), 0 28px 70px rgba(0, 0, 0, 0.85);
+}
+
+/* Card hover lift */
+.card-lift {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8), 0 0 25px -5px rgba(249, 115, 22, 0.25);
+}
